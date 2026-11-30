@@ -6,5 +6,12 @@
     "directory": "./public",
     "binding": "ASSETS",
     "run_worker_first": ["/api/*"]
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "PRODUCTS_DB",
+      "database_name": "hello-world-products",
+      "database_id": "8728cf45-8ebc-4d8c-abbd-8d5ee2bf517c"
+    }
+  ]
 }
