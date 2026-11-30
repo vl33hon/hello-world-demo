@@ -1,0 +1,10 @@
+{
+  "name": "hello-world-demo",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-30",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  }
+}

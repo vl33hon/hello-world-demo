@@ -12,7 +12,34 @@ function jsonResponse(body, status = 200) {
   });
 }
 
-export async function onRequestGet({ request, env }) {
+function methodNotAllowed() {
+  return jsonResponse({ error: "Method not allowed." }, 405);
+}
+
+async function listCategories(env) {
+  if (!env.PRODUCTS_DB) {
+    return jsonResponse({ error: "Product database is not configured." }, 503);
+  }
+
+  try {
+    const { results } = await env.PRODUCTS_DB
+      .prepare("SELECT id, name, description FROM categories ORDER BY id")
+      .all();
+
+    return jsonResponse({
+      categories: results.map((row) => ({
+        id: row.id,
+        name: row.name,
+        description: row.description,
+      })),
+    });
+  } catch (error) {
+    console.error("Category lookup failed.", error);
+    return jsonResponse({ error: "Categories are temporarily unavailable." }, 500);
+  }
+}
+
+async function searchProducts(request, env) {
   if (!env.PRODUCTS_DB) {
     return jsonResponse({ error: "Product database is not configured." }, 503);
   }
@@ -91,3 +118,19 @@ export async function onRequestGet({ request, env }) {
     return jsonResponse({ error: "Product search is temporarily unavailable." }, 500);
   }
 }
+
+export default {
+  async fetch(request, env) {
+    const { pathname } = new URL(request.url);
+
+    if (pathname === "/api/categories") {
+      return request.method === "GET" ? listCategories(env) : methodNotAllowed();
+    }
+
+    if (pathname === "/api/products") {
+      return request.method === "GET" ? searchProducts(request, env) : methodNotAllowed();
+    }
+
+    return env.ASSETS.fetch(request);
+  },
+};
