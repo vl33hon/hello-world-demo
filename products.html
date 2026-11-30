@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f7f1" />
+    <title>Products | Tiny Web Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="products.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topline">
+        <a class="wordmark" href="./" aria-label="Tiny Web Demo home">
+          <span class="wordmark-dot" aria-hidden="true"></span>
+          tiny web demo
+        </a>
+        <nav class="site-navigation" aria-label="Main navigation">
+          <a href="./">Home</a>
+          <span class="edition">PRODUCT CATALOG</span>
+        </nav>
+      </header>
+
+      <section class="products-content" aria-labelledby="page-title">
+        <p class="eyebrow"><span class="spark" aria-hidden="true">✳</span> Find something useful</p>
+        <h1 class="catalog-title" id="page-title">Product<br /><span>catalog</span></h1>
+        <p class="catalog-intro">Browse the catalog or search by product name, category, or description.</p>
+
+        <form class="search-form" id="product-search" role="search">
+          <label for="product-query">Search products</label>
+          <input
+            id="product-query"
+            name="q"
+            type="search"
+            maxlength="100"
+            placeholder="Search products..."
+            autocomplete="off"
+          />
+          <label for="product-category">Filter by category</label>
+          <select id="product-category" name="category">
+            <option value="">All categories</option>
+          </select>
+          <button type="submit">Search</button>
+        </form>
+
+        <p class="results-status" id="results-status" role="status" aria-live="polite">
+          Loading products...
+        </p>
+        <ul class="product-grid" id="product-results" aria-label="Products"></ul>
+
+        <nav class="pagination" id="pagination" aria-label="Product result pages" hidden>
+          <button id="previous-page" type="button">Previous</button>
+          <span id="page-number"></span>
+          <button id="next-page" type="button">Next</button>
+        </nav>
+      </section>
+
+      <footer class="footer">
+        <span>Made of HTML, CSS & a little curiosity.</span>
+        <span class="footer-mark">01 <span aria-hidden="true">—</span> 02</span>
+      </footer>
+    </main>
+  </body>
+</html>
