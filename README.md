@@ -10,10 +10,27 @@ The product page needs the deployed Worker and D1 binding, so its search works a
 
 ## Set up the product catalog on Cloudflare
 
-1. In Cloudflare, create a D1 database for the project.
-2. Open that database's SQL console and run the contents of `migrations/0001_create_products.sql`.
-3. In the `hello-world-demo` Worker, open **Settings → Bindings**. Add a D1 database binding named `PRODUCTS_DB` and select the database. Save the settings and redeploy the Worker.
-4. The migration inserts your 20 product categories with their IDs and descriptions. Add products through the D1 SQL console, associating each with a category ID. For example:
+The default Wrangler configuration is production (`hello-world-demo`). The named `dev` and `uat` environments deploy as separate Workers and must each use a separate D1 database. Create `hello-world-products-dev` and `hello-world-products-uat` in Cloudflare, then replace the corresponding database ID placeholders in `wrangler.jsonc` with the IDs Cloudflare assigns. Keep the existing production database ID in the default configuration.
+
+The home page reads the environment label from the Worker: it shows **DEV** or **UAT** for those environments and stays blank in production.
+
+Deploy from the matching Git branch with Wrangler:
+
+```sh
+npx wrangler deploy --env dev
+npx wrangler deploy --env uat
+npx wrangler deploy
+```
+
+Apply the schema migration separately to each environment's database before using its product API:
+
+```sh
+npx wrangler d1 migrations apply hello-world-products-dev --remote --env dev
+npx wrangler d1 migrations apply hello-world-products-uat --remote --env uat
+npx wrangler d1 migrations apply hello-world-products --remote
+```
+
+The migration inserts the same 20 product categories into each database. Product records are not copied between environments: add development/test products to the dev and UAT databases, and production products only to production. Add products through the D1 SQL console, associating each with a category ID. For example:
 
    ```sql
    INSERT INTO products (name, description, category_id, price_cents, currency)
@@ -22,7 +39,7 @@ The product page needs the deployed Worker and D1 binding, so its search works a
      ('Canvas tote', 'A reusable everyday shopping bag.', 7, 1800, 'USD');
    ```
 
-The product page searches product names and descriptions, lets visitors filter by category, and searches category names and descriptions too. The Worker returns at most 24 active products per request. Archived records remain in D1 but are excluded from browsing and search:
+The product page searches product names and descriptions, lets visitors filter by category, and searches category names and descriptions too. Each Worker searches only the D1 database bound to its environment and returns at most 24 active products per request. Archived records remain in D1 but are excluded from browsing and search:
 
 ```sql
 UPDATE products SET status = 'archived' WHERE id = 1;

@@ -7,11 +7,42 @@
     "binding": "ASSETS",
     "run_worker_first": ["/api/*"]
   },
+  "vars": {
+    "APP_ENV": "production"
+  },
   "d1_databases": [
     {
       "binding": "PRODUCTS_DB",
       "database_name": "hello-world-products",
       "database_id": "8728cf45-8ebc-4d8c-abbd-8d5ee2bf517c"
     }
-  ]
+  ],
+  "env": {
+    "dev": {
+      "name": "hello-world-demo-dev",
+      "vars": {
+        "APP_ENV": "dev"
+      },
+      "d1_databases": [
+        {
+          "binding": "PRODUCTS_DB",
+          "database_name": "hello-world-products-dev",
+          "database_id": "REPLACE_WITH_DEV_DATABASE_ID"
+        }
+      ]
+    },
+    "uat": {
+      "name": "hello-world-demo-uat",
+      "vars": {
+        "APP_ENV": "uat"
+      },
+      "d1_databases": [
+        {
+          "binding": "PRODUCTS_DB",
+          "database_name": "hello-world-products-uat",
+          "database_id": "REPLACE_WITH_UAT_DATABASE_ID"
+        }
+      ]
+    }
+  }
 }

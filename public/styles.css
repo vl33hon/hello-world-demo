@@ -51,6 +51,24 @@ body {
   text-decoration: none;
 }
 
+.environment-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 9px;
+  border: 1px solid var(--coral);
+  border-radius: 3px;
+  color: var(--ink);
+  background: #ffe4dc;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+.environment-badge[hidden] {
+  display: none;
+}
+
 .site-navigation a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;

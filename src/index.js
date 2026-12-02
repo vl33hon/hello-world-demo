@@ -12,6 +12,20 @@ function jsonResponse(body, status = 200) {
   });
 }
 
+function environmentResponse(env) {
+  const environment = env.APP_ENV === "dev" || env.APP_ENV === "uat"
+    ? env.APP_ENV
+    : "";
+
+  return new Response(JSON.stringify({ environment }), {
+    headers: {
+      "Cache-Control": "no-store",
+      "Content-Type": "application/json; charset=utf-8",
+      "X-Content-Type-Options": "nosniff",
+    },
+  });
+}
+
 function methodNotAllowed() {
   return jsonResponse({ error: "Method not allowed." }, 405);
 }
@@ -125,6 +139,10 @@ export default {
 
     if (pathname === "/api/categories") {
       return request.method === "GET" ? listCategories(env) : methodNotAllowed();
+    }
+
+    if (pathname === "/api/environment") {
+      return request.method === "GET" ? environmentResponse(env) : methodNotAllowed();
     }
 
     if (pathname === "/api/products") {
