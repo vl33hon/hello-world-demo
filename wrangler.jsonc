@@ -27,7 +27,7 @@
         {
           "binding": "PRODUCTS_DB",
           "database_name": "hello-world-products-dev",
-          "database_id": "REPLACE_WITH_DEV_DATABASE_ID"
+          "database_id": "99d9f555-8ecc-4584-a519-dca99465de8d"
         }
       ]
     },
@@ -40,7 +40,7 @@
         {
           "binding": "PRODUCTS_DB",
           "database_name": "hello-world-products-uat",
-          "database_id": "REPLACE_WITH_UAT_DATABASE_ID"
+          "database_id": "492eaea5-7c4c-45b3-8d77-e4887f786ce6"
         }
       ]
     }
